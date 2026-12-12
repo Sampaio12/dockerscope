@@ -1,0 +1,18 @@
+# Intentionally BAD example — DockerScope should flag almost everything here.
+FROM python:latest
+
+ENV API_KEY=sk-live-1234567890abcdef
+ENV APP_HOME /app
+
+WORKDIR app
+ADD . /app
+RUN apt-get update
+RUN apt-get install -y curl sudo
+RUN curl -fsSL https://example.com/install.sh | sh
+RUN cd /app && python setup.py install
+
+EXPOSE 99999
+EXPOSE 80
+
+CMD python app.py
+CMD ["python", "app.py"]

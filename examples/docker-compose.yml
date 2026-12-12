@@ -1,0 +1,22 @@
+# Intentionally risky compose example for demonstration.
+services:
+  web:
+    image: nginx:latest
+    privileged: true
+    network_mode: host
+    ports:
+      - "8080:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /etc/app:/etc/app
+    environment:
+      - DB_PASSWORD=hunter2
+    cap_add:
+      - SYS_ADMIN
+  worker:
+    image: myorg/worker:1.4.2
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
+    environment:
+      QUEUE: default
