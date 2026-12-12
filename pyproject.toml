@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dockerscope"
+version = "1.0.0"
+description = "Dockerfile & docker-compose analyzer: 30 lint/security rules, 0-100 hygiene score, text/JSON/HTML reports — pure Python, zero dependencies."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Marcelo Sampaio" }]
+requires-python = ">=3.11"
+keywords = ["docker", "dockerfile", "compose", "linter", "security", "devops", "cli"]
+
+[project.scripts]
+dockerscope = "dockerscope.cli:main"
+
+[tool.setuptools]
+packages = ["dockerscope"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
